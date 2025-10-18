@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwj8pd8vxmlv8"]
+
+[ext_resource type="Script" uid="uid://b8y4we6qi1rpw" path="res://Props/Rocks/rock.gd" id="1_a748o"]
+[ext_resource type="Texture2D" uid="uid://0yilondmwe3o" path="res://Props/Sprites/rock.png" id="1_spogj"]
+[ext_resource type="PackedScene" uid="uid://bqmgwrebjher3" path="res://GeneralNodes/HitBox/hitbox.tscn" id="2_a748o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1biey"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnsy7"]
+size = Vector2(48, 48)
+
+[node name="Rock" type="Node2D"]
+script = ExtResource("1_a748o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_spogj")
+
+[node name="Hitbox" parent="." instance=ExtResource("2_a748o")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_1biey")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_gnsy7")

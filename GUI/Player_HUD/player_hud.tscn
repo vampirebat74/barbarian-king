@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3 uid="uid://qms3bqo5b0xw"]
+
+[ext_resource type="Script" uid="uid://sj2jrp86hxik" path="res://GUI/Player_HUD/player_hud.gd" id="1_gian7"]
+[ext_resource type="Texture2D" uid="uid://bmue55bdvinxm" path="res://GUI/Player_HUD/health.png" id="1_xhte5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhte5"]
+atlas = ExtResource("1_xhte5")
+region = Rect2(48, 34, 46, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gian7"]
+atlas = ExtResource("1_xhte5")
+region = Rect2(2, 34, 46, 12)
+
+[node name="PlayerHud" type="CanvasLayer"]
+script = ExtResource("1_gian7")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+
+[node name="Health_Bar" type="TextureProgressBar" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -551.0
+offset_top = 27.0
+offset_right = 551.0
+offset_bottom = 61.0
+grow_horizontal = 2
+value = 100.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_xhte5")
+texture_progress = SubResource("AtlasTexture_gian7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(696, 24)
+texture = ExtResource("1_xhte5")
+region_enabled = true
+region_rect = Rect2(3, 3, 90, 27)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 24.0
+offset_right = 1272.0
+offset_bottom = 64.0
+texture = ExtResource("1_xhte5")
+region_rect = Rect2(1, 49, 94, 14)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 2
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -36.0
+offset_right = 36.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "HEALTH"
